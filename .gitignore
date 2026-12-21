@@ -227,3 +227,4 @@ logs/
 dbt_packages/
 
 *.duckdb
+*.json
