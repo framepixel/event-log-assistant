@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import csv
+from shared_config import COLUMNS
 
 # %%
 def load_json_file(file_path):
@@ -121,8 +122,8 @@ if __name__ == "__main__":
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Write the data to CSV files
-    write_csv(output_dir / 'events.csv', ['event_id', 'event_type', 'event_time'], event_rows(log))
-    write_csv(output_dir / 'objects.csv', ['object_id', 'object_type'], object_rows(log))
-    write_csv(output_dir / 'event_object.csv', ['event_id', 'object_id', 'qualifier'], event_object_rows(log))
-    write_csv(output_dir / 'object_object.csv', ['source_object_id', 'target_object_id', 'qualifier'], object_object_rows(log))
-    write_csv(output_dir / 'object_attributes.csv', ['object_id', 'attribute_name', 'attribute_value', 'attribute_time'], object_attribute_rows(log))
+    write_csv(output_dir / 'events.csv', COLUMNS["events"], event_rows(log))
+    write_csv(output_dir / 'objects.csv', COLUMNS["objects"], object_rows(log))
+    write_csv(output_dir / 'event_object.csv', COLUMNS["event_object"], event_object_rows(log))
+    write_csv(output_dir / 'object_object.csv', COLUMNS["object_object"], object_object_rows(log))
+    write_csv(output_dir / 'object_attributes.csv', COLUMNS["object_attribute"], object_attribute_rows(log))
