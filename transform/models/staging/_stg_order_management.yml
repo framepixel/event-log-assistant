@@ -1,0 +1,95 @@
+models:
+  - name: stg_order_management__events
+    description: "one unique event per row"
+    columns:
+      - name: event_id
+        description: "the primary key"
+        data_tests: 
+          - unique
+          - not_null
+      - name: event_time
+        description: "the time the event occurred in UTC"
+        data_tests:
+          - not_null
+
+  - name: stg_order_management__objects
+    description: "one unique object per row"
+    columns:
+      - name: object_id
+        description: "the primary key"
+        data_tests: 
+          - unique
+          - not_null
+  
+  - name: stg_order_management__event_object
+    description: "one unique event-object relationship per row"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - event_id
+              - object_id
+              - qualifier
+    columns:
+      - name: event_id
+        description: "the event id"
+        data_tests:
+          - not_null
+      - name: object_id
+        description: "the object id"
+        data_tests:
+          - not_null
+      - name: qualifier
+        description: "the qualifier for the relationship"
+        data_tests:
+          - not_null
+
+  - name: stg_order_management__object_object
+    description: "one unique object-object relationship per row"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - source_object_id
+              - target_object_id
+              - qualifier
+    columns:
+      - name: source_object_id
+        description: "the source object id"
+        data_tests:
+          - not_null
+      - name: target_object_id
+        description: "the target object id"
+        data_tests:
+          - not_null
+      - name: qualifier
+        description: "the qualifier for the relationship"
+        data_tests:
+          - not_null
+  
+  - name: stg_order_management__object_attributes
+    description: "One row per object, attribute and time the value was set"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - object_id
+              - attribute_name
+              - attribute_time
+    columns:
+      - name: object_id
+        description: "the object id"
+        data_tests:
+          - not_null
+      - name: attribute_name
+        description: "the name of the attribute"
+        data_tests:
+          - not_null
+      - name: attribute_time
+        description: "the time the attribute was recorded in UTC"
+        data_tests:
+          - not_null
+      - name: attribute_value
+        description: "the value of the attribute"
+        data_tests:
+          - not_null

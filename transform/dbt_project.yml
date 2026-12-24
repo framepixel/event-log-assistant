@@ -1,0 +1,11 @@
+name: event_log_assistant
+version: '1.0.0'
+config-version: 2
+profile: event_log_assistant
+
+models:
+  event_log_assistant:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
