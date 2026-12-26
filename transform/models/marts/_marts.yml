@@ -1,0 +1,65 @@
+models:
+  - name: fct_orders
+    description: "One row per order, with its customer, price and key process times."
+    columns:
+      - name: order_id
+        description: "Unique ID of the order, for example o-990001."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Unique ID of the customer, which is the company name, for example Danube Pharmaceuticals BV."
+        data_tests:
+          - not_null
+      - name: placed_at
+        description: "Timestamp when the order was placed, in UTC."
+        data_tests:
+          - not_null
+      - name: confirmed_at
+        description: "Timestamp when the order was confirmed, in UTC."
+        data_tests:
+          - not_null
+      - name: paid_at
+        description: "Timestamp when the order was paid, in UTC. Subtract placed_at to get the time to payment."
+        data_tests:
+          - not_null
+      - name: payment_reminder_count
+        description: "Number of payment reminders sent for this order, 0 if none."
+        data_tests:
+          - not_null
+      - name: order_price
+        description: "Total price of the order. Currency not specified in the log."
+        data_tests:
+          - not_null
+  - name: fct_packages
+    description: "One row per package, with its ID, shipper, and key process times."
+    columns:
+      - name: package_id
+        description: "Unique ID of the package."
+        data_tests:
+          - unique
+          - not_null
+      - name: shipper_id
+        description: "Unique ID of the shipper."
+        data_tests:
+          - not_null
+      - name: package_weight
+        description: "Weight of the package."
+        data_tests:
+          - not_null
+      - name: created_at
+        description: "Timestamp when the package was created, in UTC."
+        data_tests:
+          - not_null
+      - name: delivered_at
+        description: "Timestamp when the package was delivered, in UTC. Subtract shipped_at to get the time to delivery."
+        data_tests:
+          - not_null
+      - name: sent_at
+        description: "Timestamp when the package was sent, in UTC."
+        data_tests:
+          - not_null
+      - name: failed_delivery_count
+        description: "Number of failed delivery attempts for this package, 0 if none."
+        data_tests:
+          - not_null
