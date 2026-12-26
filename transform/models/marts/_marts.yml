@@ -28,7 +28,7 @@ models:
         data_tests:
           - not_null
       - name: order_price
-        description: "Total price of the order. Currency not specified in the log."
+        description: "Total price of the order. Currency not specified in the log. It always 5.00 more than the sum of the item prices."
         data_tests:
           - not_null
   - name: fct_packages
@@ -40,7 +40,7 @@ models:
           - unique
           - not_null
       - name: shipper_id
-        description: "Unique ID of the shipper."
+        description: "Unique ID of the shipper, that is the employee's name."
         data_tests:
           - not_null
       - name: package_weight
@@ -52,7 +52,7 @@ models:
         data_tests:
           - not_null
       - name: delivered_at
-        description: "Timestamp when the package was delivered, in UTC. Subtract shipped_at to get the time to delivery."
+        description: "Timestamp when the package was delivered, in UTC. Subtract sent_at to get the time to delivery."
         data_tests:
           - not_null
       - name: sent_at
@@ -61,5 +61,37 @@ models:
           - not_null
       - name: failed_delivery_count
         description: "Number of failed delivery attempts for this package, 0 if none."
+        data_tests:
+          - not_null
+  - name: fct_order_items
+    description: "One row per order item, with its order ID, product ID, price, package ID, and how many times it was out of stock."
+    columns:
+      - name: item_id
+        description: "Unique ID of the order item."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Unique ID of the order to which this item belongs."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_orders')
+                field: order_id
+      - name: product_id
+        description: "Unique ID of the product."
+        data_tests:
+          - not_null
+      - name: item_price
+        description: "Price of the item. Currency not specified in the log."
+        data_tests:
+          - not_null
+      - name: package_id
+        description: "Unique ID of the package to which this item belongs."
+        data_tests:
+          - not_null
+      - name: out_of_stock_count
+        description: "Number of times this item was out of stock, 0 if none."
         data_tests:
           - not_null
