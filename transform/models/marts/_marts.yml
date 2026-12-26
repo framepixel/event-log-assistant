@@ -28,7 +28,7 @@ models:
         data_tests:
           - not_null
       - name: order_price
-        description: "Total price of the order. Currency not specified in the log. It always 5.00 more than the sum of the item prices."
+        description: "Total price of the order. Currency not specified in the log. It is always 5.00 more than the sum of the item prices."
         data_tests:
           - not_null
   - name: fct_packages
@@ -80,7 +80,7 @@ models:
                 to: ref('fct_orders')
                 field: order_id
       - name: product_id
-        description: "Unique ID of the product."
+        description: "Unique ID of the product. It is the product's name, for example 'Echo Studio'."
         data_tests:
           - not_null
       - name: item_price
@@ -91,6 +91,10 @@ models:
         description: "Unique ID of the package to which this item belongs."
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_packages')
+                field: package_id
       - name: out_of_stock_count
         description: "Number of times this item was out of stock, 0 if none."
         data_tests:
