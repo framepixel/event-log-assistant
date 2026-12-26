@@ -3,3 +3,4 @@ python-dotenv==1.2.4
 snowflake-connector-python==5.4.0
 duckdb==2.0.1
 pyarrow==27.0.0
+ijson==3.6.0

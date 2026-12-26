@@ -57,27 +57,27 @@ if __name__ == "__main__":
     conn = get_connection()
     try:
         # Events
-        events_file_path = Path(__file__).parent / 'data/csv_files/events.csv'
+        events_file_path = Path(__file__).parent / 'data/csv_files/order-management/events.csv'
         events_columns = COLUMNS["events"]
         load_table(conn, events_file_path, "events", events_columns)
 
         # Objects
-        objects_file_path = Path(__file__).parent / 'data/csv_files/objects.csv'
+        objects_file_path = Path(__file__).parent / 'data/csv_files/order-management/objects.csv'
         objects_columns = COLUMNS["objects"]
         load_table(conn, objects_file_path, "objects", objects_columns)
 
         # Event-Object Relationships
-        event_object_file_path = Path(__file__).parent / 'data/csv_files/event_object.csv'
+        event_object_file_path = Path(__file__).parent / 'data/csv_files/order-management/event_object.csv'
         event_object_columns = COLUMNS["event_object"]
         load_table(conn, event_object_file_path, "event_object", event_object_columns)
 
         # Object-Object Relationships
-        object_object_file_path = Path(__file__).parent / 'data/csv_files/object_object.csv'
+        object_object_file_path = Path(__file__).parent / 'data/csv_files/order-management/object_object.csv'
         object_object_columns = COLUMNS["object_object"]
         load_table(conn, object_object_file_path, "object_object", object_object_columns)
 
         # Object Attributes
-        object_attribute_file_path = Path(__file__).parent / 'data/csv_files/object_attributes.csv'
+        object_attribute_file_path = Path(__file__).parent / 'data/csv_files/order-management/object_attributes.csv'
         object_attribute_columns = COLUMNS["object_attribute"]
         load_table(conn, object_attribute_file_path, "object_attributes", object_attribute_columns)
     finally:
