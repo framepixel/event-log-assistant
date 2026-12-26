@@ -6,19 +6,23 @@ from shared_config import COLUMNS
 
 load_dotenv()  # Load environment variables from .env file
 
-# Establish a connection to Snowflake
-conn = snowflake.connector.connect(
-    account=os.environ["SNOWFLAKE_ACCOUNT"],
-    user=os.environ["SNOWFLAKE_USER"],
-    password=os.environ["SNOWFLAKE_PASSWORD"],
-    warehouse=os.environ["SNOWFLAKE_WAREHOUSE"],
-    database=os.environ["SNOWFLAKE_DATABASE"],
-    schema=os.environ["SNOWFLAKE_SCHEMA"],
-    role=os.environ["SNOWFLAKE_ROLE"],
-    # This script runs no async queries, so log out on close.
-    # Set explicitly to silence the FutureWarning about the default changing.
-    enable_server_session_keep_alive_auto_detection=False
-)
+def get_connection():
+    """Get a connection to Snowflake."""
+    # Establish a connection to Snowflake
+    conn = snowflake.connector.connect(
+        account=os.environ["SNOWFLAKE_ACCOUNT"],
+        user=os.environ["SNOWFLAKE_USER"],
+        password=os.environ["SNOWFLAKE_PASSWORD"],
+        warehouse=os.environ["SNOWFLAKE_WAREHOUSE"],
+        database=os.environ["SNOWFLAKE_DATABASE"],
+        schema=os.environ["SNOWFLAKE_SCHEMA"],
+        role=os.environ["SNOWFLAKE_ROLE"],
+        # This script runs no async queries, so log out on close.
+        # Set explicitly to silence the FutureWarning about the default changing.
+        enable_server_session_keep_alive_auto_detection=False,
+        arrow_number_to_decimal=True  # keep prices exact
+    )
+    return conn
 
 def load_table(conn, file_path, table_name, columns):
     """
@@ -50,6 +54,7 @@ def load_table(conn, file_path, table_name, columns):
         print(cur.fetchall())
 
 if __name__ == "__main__":
+    conn = get_connection()
     try:
         # Events
         events_file_path = Path(__file__).parent / 'data/csv_files/events.csv'
