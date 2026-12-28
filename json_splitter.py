@@ -161,4 +161,4 @@ if __name__ == "__main__":
     write_csv(output_dir / 'objects.csv', COLUMNS["objects"], object_rows(log))
     write_csv(output_dir / 'event_object.csv', COLUMNS["event_object"], event_object_rows(log))
     write_csv(output_dir / 'object_object.csv', COLUMNS["object_object"], object_object_rows(log))
-    write_csv(output_dir / 'object_attributes.csv', COLUMNS["object_attribute"], object_attribute_rows(log))
+    write_csv(output_dir / 'object_attributes.csv', COLUMNS["object_attributes"], object_attribute_rows(log))
