@@ -1,0 +1,72 @@
+models:
+  - name: stg_bpic2017__events
+    description: "one unique event per row"
+    columns:
+      - name: event_id
+        description: "the primary key"
+        data_tests: 
+          - unique
+          - not_null
+      - name: event_time
+        description: "the time the event occurred in UTC"
+        data_tests:
+          - not_null
+      - name: offer_amount
+        description: "the amount of the offer. Only present for events of type 'O_Create Offer'."
+      - name: monthly_cost
+        description: "the monthly cost of the loan. Only present for events of type 'O_Create Offer'."
+
+  - name: stg_bpic2017__objects
+    description: "one unique object per row"
+    columns:
+      - name: object_id
+        description: "the primary key"
+        data_tests: 
+          - unique
+          - not_null
+
+  - name: stg_bpic2017__event_object
+    description: "one unique event-object relationship per row"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - event_id
+              - object_id
+              - qualifier
+    columns:
+      - name: event_id
+        description: "the event id"
+        data_tests:
+          - not_null
+      - name: object_id
+        description: "the object id"
+        data_tests:
+          - not_null
+      - name: qualifier
+        description: "the qualifier for the relationship"
+        data_tests:
+          - not_null
+
+  - name: stg_bpic2017__object_object
+    description: "one unique object-object relationship per row"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - source_object_id
+              - target_object_id
+              - qualifier
+    columns:
+      - name: source_object_id
+        description: "the source object id"
+        data_tests:
+          - not_null
+      - name: target_object_id
+        description: "the target object id"
+        data_tests:
+          - not_null
+      - name: qualifier
+        description: "the qualifier for the relationship"
+        data_tests:
+          - not_null

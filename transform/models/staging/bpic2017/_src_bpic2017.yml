@@ -1,0 +1,97 @@
+sources:
+  - name: bpic2017
+    description: "A source for the BPIC 2017 log"
+    database: event_log
+    schema: raw_bpic2017
+    tables:
+      - name: events
+        description: "raw event data"
+        columns:
+          - name: event_id
+            description: "the primary key"
+            data_tests:
+              - unique
+              - not_null
+          - name: event_type
+            description: "the type of event"
+          - name: event_time
+            description: "the time the event occurred"
+          - name: accepted
+            description: "whether the application was accepted"
+          - name: action
+            description: "the action taken"
+          - name: application_type
+            description: "the type of application"
+          - name: credit_score
+            description: "the credit score of the applicant"
+          - name: event_id_raw
+            description: "the raw event id"
+          - name: event_origin
+            description: "the origin of the event"
+          - name: first_withdrawal_amount
+            description: "the amount of the first withdrawal"
+          - name: loan_goal
+            description: "the goal of the loan"
+          - name: monthly_cost
+            description: "the monthly cost of the loan"
+          - name: number_of_terms
+            description: "the number of terms for the loan"
+          - name: offer_id
+            description: "the id of the offer"
+          - name: offered_amount
+            description: "the amount offered"
+          - name: requested_amount
+            description: "the amount requested"
+          - name: selected
+            description: "whether the offer was selected"
+          - name: case_id
+            description: "the id of the case"
+          - name: idx
+            description: "the index of the event"
+          - name: lifecycle
+            description: "the lifecycle of the event"
+          - name: resource
+            description: "the resource associated with the event"
+          - name: source_event_id
+            description: "the id of the source event"
+      - name: objects
+        description: "raw object data"
+        columns:
+          - name: object_id
+            description: "the primary key"
+            data_tests:
+              - unique
+              - not_null
+          - name: object_type
+            description: "the type of object"
+      - name: event_object
+        description: "raw event-object relationship data"
+        columns:
+          - name: event_id
+            description: "the event id"
+            data_tests:
+              - not_null
+          - name: object_id
+            description: "the object id"
+            data_tests:
+              - not_null
+          - name: qualifier
+            description: "the qualifier for the relationship"
+            data_tests:
+              - not_null
+      - name: object_object
+        description: "raw object-object relationship data"
+        columns:
+          - name: source_object_id
+            description: "the source object id"
+            data_tests:
+              - not_null
+          - name: target_object_id
+            description: "the target object id"
+            data_tests:
+              - not_null
+          - name: qualifier
+            description: "the qualifier for the relationship"
+            data_tests:
+              - not_null
+      
