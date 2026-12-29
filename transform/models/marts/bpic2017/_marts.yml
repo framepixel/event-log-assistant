@@ -24,9 +24,9 @@ models:
       - name: pending_at
         description: "Timestamp when the application was approved (event A_Pending), in UTC. Empty if not approved."
       - name: denied_at
-        description: "Timestamp when the application was denied, in UTC."
+        description: "Timestamp when the application was denied, in UTC. Empty if not denied."
       - name: cancelled_at
-        description: "Timestamp when the application was canceled, in UTC."
+        description: "Timestamp when the application was canceled, in UTC. Empty if not canceled."
       - name: incomplete_count
         description: "Number of times the application was incomplete, 0 if none."
         data_tests:
@@ -39,3 +39,63 @@ models:
         description: "The final outcome of the application, either 'approved', 'denied', 'cancelled', or 'open'"
         data_tests:
           - not_null
+          - accepted_values:
+              arguments:
+                values: ['approved', 'denied', 'cancelled', 'open']
+  - name: fct_offers
+    description: "One row per offer, with its key process times."
+    columns:
+      - name: offer_id
+        description: "Unique ID of the offer."
+        data_tests:
+          - unique
+          - not_null
+      - name: application_id
+        description: "Unique ID of the application to which this offer belongs."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_applications')
+                field: application_id
+      - name: offered_amount
+        description: "Amount offered in the offer."
+        data_tests:
+          - not_null
+      - name: monthly_cost
+        description: "Monthly cost of the offer."
+        data_tests:
+          - not_null
+      - name: number_of_terms
+        description: "Number of terms in the offer."
+        data_tests:
+          - not_null
+      - name: first_withdrawal_amount
+        description: "Amount of the first withdrawal."
+        data_tests:
+          - not_null
+      - name: credit_score
+        description: "Credit score of the applicant at the time of the offer. It's 0 for 27,735 offers."
+        data_tests:
+          - not_null
+      - name: created_at
+        description: "Timestamp when the offer was created, in UTC."
+        data_tests:
+          - not_null
+      - name: sent_at
+        description: "Timestamp when the offer was sent, in UTC. Empty if not sent."
+      - name: returned_at
+        description: "Timestamp when the offer was returned, in UTC. Empty if not returned."
+      - name: accepted_at
+        description: "Timestamp when the offer was accepted, in UTC. Empty if not accepted."
+      - name: refused_at
+        description: "Timestamp when the offer was refused, in UTC. Empty if not refused."
+      - name: cancelled_at
+        description: "Timestamp when the offer was canceled, in UTC. Empty if not canceled."
+      - name: outcome
+        description: "The final outcome of the offer, either 'accepted', 'refused', 'cancelled', or 'open'"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['accepted', 'refused', 'cancelled', 'open']
