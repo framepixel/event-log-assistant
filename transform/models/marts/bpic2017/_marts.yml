@@ -1,0 +1,41 @@
+models:
+  - name: fct_applications
+    description: "One row per application, with its key process times."
+    columns:
+      - name: application_id
+        description: "Unique ID of the application."
+        data_tests:
+          - unique
+          - not_null
+      - name: application_type
+        description: "Type of the application."
+        data_tests:
+          - not_null
+      - name: loan_goal
+        description: "Goal of the loan. It can be empty."
+      - name: requested_amount
+        description: "Amount requested in the application. It's 0 for 3,080 applications."
+        data_tests:
+          - not_null
+      - name: created_at
+        description: "Timestamp when the application was created, in UTC."
+        data_tests:
+          - not_null
+      - name: pending_at
+        description: "Timestamp when the application was approved (event A_Pending), in UTC. Empty if not approved."
+      - name: denied_at
+        description: "Timestamp when the application was denied, in UTC."
+      - name: cancelled_at
+        description: "Timestamp when the application was canceled, in UTC."
+      - name: incomplete_count
+        description: "Number of times the application was incomplete, 0 if none."
+        data_tests:
+          - not_null
+      - name: offer_count
+        description: "Number of offers made for this application, 0 if none."
+        data_tests:
+          - not_null
+      - name: outcome
+        description: "The final outcome of the application, either 'approved', 'denied', 'cancelled', or 'open'"
+        data_tests:
+          - not_null
