@@ -9,7 +9,8 @@ conn = get_connection()
 db = duckdb.connect(str(DB_PATH))  # data/event_log.duckdb
 
 schemas = {"raw": ["events", "objects", "event_object", "object_object", "object_attributes"], 
-           "analytics": ["fct_orders", "fct_order_items", "fct_packages"]}
+           "analytics": ["fct_orders", "fct_order_items", "fct_packages", "fct_applications", "fct_offers"],
+           "raw_bpic2017": ["events", "objects", "event_object", "object_object"]}
 try:
     for schema, tables in schemas.items():
         db.execute(f"create schema if not exists {schema}")
