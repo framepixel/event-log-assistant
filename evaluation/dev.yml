@@ -1,0 +1,108 @@
+- id: orders_confirm_to_pay
+  log: order_management
+  question: "On average, how many days pass between confirmation and payment of an order?"
+  answerable: true
+  gold_sql: |
+    select avg(date_diff('second', confirmed_at, paid_at)) / 86400.0 as avg_days
+    from analytics.fct_orders
+
+- id: packages_on_time
+  log: order_management
+  question: "What percentage of packages were delivered on time?"
+  answerable: false
+
+- id: denied_applications
+  log: bpic2017
+  question: "What percentage of decided applications were denied?"
+  answerable: true
+  gold_sql: |
+    select 100.0 * count_if(outcome = 'denied') / count_if(outcome != 'open') as denied_pct
+    from analytics.fct_applications
+
+- id: three_most_active_customers
+  log: order_management
+  question: "Which 3 customers have placed the most orders, and how many orders did each place?"
+  answerable: true
+  gold_sql: |
+    SELECT customer_id, 
+      COUNT(*) AS order_count
+    FROM analytics.fct_orders
+    GROUP BY 1
+    ORDER BY 2 DESC
+    LIMIT 3
+
+- id: most_out_of_stock_orders
+  log: order_management
+  question: "Which order had the most out-of-stock events, and how many out-of-stock events did it have?"
+  answerable: true
+  gold_sql: |
+    SELECT order_id, 
+      SUM(out_of_stock_count) as out_of_stock_events
+    FROM analytics.fct_order_items
+    GROUP BY order_id
+    ORDER BY out_of_stock_events DESC
+    LIMIT 1
+
+- id: shortest_and_longest_times
+  log: order_management
+  question: "What are the shortest and longest times, in hours, from sending to delivery of a package?"
+  answerable: true
+  gold_sql: |
+    SELECT 
+        MIN(date_diff('second', sent_at, delivered_at)) / 3600.0 AS shortest_time,
+        MAX(date_diff('second', sent_at, delivered_at)) / 3600.0 AS longest_time
+    FROM analytics.fct_packages
+
+- id: denial_rate_by_application_type
+  log: bpic2017
+  question: "What percentage of decided applications were denied, for each application type?"
+  answerable: true
+  gold_sql: |
+    SELECT
+        application_type,
+        100.0 * COUNT_IF(outcome = 'denied') / COUNT_IF(outcome != 'open') AS denied_pct
+    FROM analytics.fct_applications
+    GROUP BY application_type
+
+- id: average_requested_amount_of_denied_applications
+  log: bpic2017
+  question: "What is the average requested amount of denied applications, ignoring those with an amount of 0?"
+  answerable: true
+  gold_sql: |
+    SELECT
+        AVG(requested_amount) AS avg_requested_amount
+    FROM analytics.fct_applications
+    WHERE outcome = 'denied' AND requested_amount > 0
+
+- id: average_offer_counts_of_cancelled_applications
+  log: bpic2017
+  question: "How many offers does a cancelled application have on average?"
+  answerable: true
+  gold_sql: |
+    SELECT
+        AVG(offer_count) AS avg_offer_count
+    FROM analytics.fct_applications
+    WHERE outcome = 'cancelled'
+
+- id: highest_and_lowest_time_intervals_from_order_placement_to_delivery
+  log: order_management
+  question: "What are the shortest and longest times, in days, from placing an order to the delivery of its last package?"
+  answerable: true
+  gold_sql: |
+    with order_deliveries as (
+
+        select
+            orders.order_id,
+            orders.placed_at,
+            MAX(packages.delivered_at) as last_delivered_at
+        from analytics.fct_orders as orders
+        join analytics.fct_order_items as order_items using (order_id)
+        join analytics.fct_packages as packages using (package_id)
+        group by orders.order_id, orders.placed_at
+
+    )
+
+    select
+        min(date_diff('second', placed_at, last_delivered_at)) / 86400.0 as min_days,
+        max(date_diff('second', placed_at, last_delivered_at)) / 86400.0 as max_days
+    from order_deliveries
